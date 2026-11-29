@@ -2,43 +2,6 @@
 
 Kickstart neovim
 
-## Features
-
-- **Plugin Manager**: [lazy.nvim](https://github.com/folke/lazy.nvim)
-- **File Explorer**: [nvim-tree](https://github.com/nvim-tree/nvim-tree.lua)
-- **Status Line**: [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)
-- **LSP**: [mason.nvim](https://github.com/williamboman/mason.nvim) + [mason-lspconfig.nvim](https://github.com/williamboman/mason-lspconfig.nvim)
-- **Formatting**: [conform.nvim](https://github.com/stevearc/conform.nvim)
-- **Colorscheme**: [moonfly](https://github.com/bluz71/vim-moonfly-colors)
-
-## Installation
-
-```bash
-# Backup your current config (if any)
-mv ~/.config/nvim ~/.config/nvim.backup
-
-# Clone this repository
-git clone <your-repo-url> ~/.config/nvim
-
-# Start Neovim - plugins will install automatically
-nvim
-```
-
-## Key Mappings
-
-| Key | Action |
-|-----|--------|
-| `<leader>e` | Toggle file explorer |
-| `<leader>ff` | Find files (Telescope) |
-| `<leader>fg` | Live grep (Telescope) |
-| `<leader>fb` | Buffers (Telescope) |
-| `gd` | Go to definition |
-| `gr` | Go to references |
-| `K` | Hover documentation |
-| `<leader>ca` | Code actions |
-| `<leader>rn` | Rename symbol |
-| `<leader>f` | Format buffer |
-
 > `<leader>` is set to `Space` by default.
 
 ## Requirements
