@@ -6,19 +6,22 @@
 local M = {}
 
 M.base46 = {
-  theme = "chadracula",
-  -- transparency = true,
-  -- hl_override = {
-  -- 	Comment = { italic = true },
-  -- 	["@comment"] = { italic = true },
-  -- },
+	theme = "bearded-arc",
+	transparency = true,
+	-- hl_override = {
+	-- 	Comment = { italic = true },
+	-- 	["@comment"] = { italic = true },
+	-- },
 }
 
 M.ui = {
-  statusline = {
-    theme = "minimal",
-    separator_style = "round",
-  },
+	statusline = {
+		enabled = false, -- lualine owns the statusline
+		theme = "minimal",
+		separator_style = "round",
+	},
+	tabufline = { enabled = false }, -- bufferline owns the tabline
+	telescope = { style = "bordered" },
 }
 
 return M
