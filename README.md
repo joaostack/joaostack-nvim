@@ -33,7 +33,7 @@ In Neovim:
 ```
 
 Mason-LSPConfig automatically installs missing LSP servers; MasonInstallAll
-installs missing formatters as well. Use :Mason to inspect progress. The
+installs missing formatters and the Python debugger (debugpy) as well. Use :Mason to inspect progress. The
 Treesitter parser list is curated rather than downloading every language.
 Use :TSUpdate when upgrading Treesitter. Plugin revisions are pinned by
 lazy-lock.json; use :Lazy restore to restore those revisions.
@@ -68,6 +68,15 @@ respective compilers and SDKs. No credentials or personal paths are stored.
 | Space x | Close buffer (does not force unsaved changes) |
 | Space u r | Toggle relative line numbers |
 | Esc Esc (terminal) | Leave terminal insert mode |
+| Space c d / Space c s | Diagnostics panel / document symbols (Trouble) |
+| Space s t / ]t / [t | Search TODOs / next / previous TODO |
+| Space g d / Space g h / Space g q | Review Git diff / file history / close diff |
+| Space j | Flash jump to text |
+| ysiw" / ds" / cs"' | Surround word / remove quotes / change quotes |
+| Space u u | Visual undo history |
+| F5 / F9 | Start or continue debugger / toggle breakpoint |
+| F10 / F11 / F12 | Step over / step into / step out |
+| Space d u / Space d t | Debug UI / stop debugger |
 
 Space is the leader key. Some terminal emulators encode Ctrl+Shift+F,
 Ctrl+backtick, Ctrl+. and Alt+Shift+F indistinguishably from other keys.
@@ -89,14 +98,32 @@ lua/
     conform.lua                Formatting with LSP fallback
     treesitter.lua             Curated parser list
     palette.lua                Noir UI highlights; no colorscheme swap
+    debug.lua                  Python debug adapter and debug panes
     lazy.lua                   Lazy settings
   plugins/
     init.lua                   Personal integrations
     completion.lua             Completion plugin specs
     lsp.lua                    LSP / Mason / formatting specs
     editor.lua                 Explorer, fuzzy finder, tabs, statusline, parsers
+    workflow.lua               Trouble, TODO, Diffview, Flash, surround, undotree
+    debug.lua                  DAP, debug UI and Python support
 tests/smoke.lua                Headless IDE smoke checks
+tests/workflow.lua             Workflow integration checks
+tests/debug.lua                Real local Python debugger check
 ```
+
+## Extra productivity and debugging
+
+The workflow tools load on demand, with no colorscheme change. Use Trouble
+for diagnostic navigation, TodoTelescope to search project TODOs, Diffview
+to examine Git changes without staging, Flash for fast movement, surround
+for editing delimiter pairs and undotree for persistent edit history.
+
+For Python debugging, run `:MasonInstallAll` (or `:MasonInstall debugpy`).
+Open a Python file, set a breakpoint with F9 and press F5 to run it. The
+debug panes show scopes, watches, stack frames and output. Use Space d t
+to stop. Debugpy runs in Mason's separate environment; it does not install
+packages into the system Python. Other languages need their own adapters.
 
 ## Verify
 
@@ -105,6 +132,8 @@ After plugins and tools are installed, run:
 ```bash
 cd ~/.config/nvim
 nvim --headless --cmd 'lua vim.g.neon_haze_test = true' '+luafile tests/smoke.lua' '+qa!'
+nvim --headless --cmd 'lua vim.g.neon_haze_test = true' '+luafile tests/workflow.lua' '+qa!'
+nvim --headless --cmd 'lua vim.g.neon_haze_test = true' '+luafile tests/debug.lua' '+qa!'
 ```
 
 The smoke test verifies theme preservation, cmp sources, keymaps,

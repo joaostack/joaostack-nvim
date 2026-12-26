@@ -3,7 +3,7 @@ local M = {}
 M.servers = { "lua_ls", "html", "cssls", "ts_ls", "jsonls", "rust_analyzer", "gopls", "pyright" }
 M.tools = {
   "lua-language-server", "html-lsp", "css-lsp", "typescript-language-server",
-  "json-lsp", "rust-analyzer", "gopls", "pyright", "stylua", "prettier", "goimports",
+  "json-lsp", "rust-analyzer", "gopls", "pyright", "stylua", "prettier", "goimports", "debugpy",
 }
 
 function M.setup()
@@ -36,7 +36,7 @@ function M.setup()
         end
       end)
     end)
-  end, { force = true, desc = "Install IDE language servers and formatters" })
+  end, { force = true, desc = "Install IDE language servers, formatters and debugger" })
 
   local group = vim.api.nvim_create_augroup("NeonHazeLsp", { clear = true })
   vim.api.nvim_create_autocmd("LspAttach", {
